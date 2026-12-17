@@ -1,0 +1,24 @@
+services:
+  # Local LLM runtime. First start: docker compose exec ollama ollama pull llama3.2
+  ollama:
+    image: ollama/ollama:latest
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama:/root/.ollama
+
+  # PostgreSQL with the pgvector extension: chat memory (W16) and the vector store (W17-W18).
+  postgres:
+    image: pgvector/pgvector:pg17
+    environment:
+      POSTGRES_DB: assistant
+      POSTGRES_USER: assistant
+      POSTGRES_PASSWORD: assistant
+    ports:
+      - "5433:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+volumes:
+  ollama:
+  pgdata:
